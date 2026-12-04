@@ -15,6 +15,7 @@
       background-color: #fafafa;
       color: #1a1a1a;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
@@ -88,6 +89,23 @@
       text-align: center;
       display: none;
     }
+    footer {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+    footer a {
+      color: #666666;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer a:hover {
+      color: #1a1a1a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   </style>
 </head>
 <body>
@@ -116,6 +134,11 @@
     </form>
   </div>
 
+  <footer>
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+  </footer>
+
   <script>
     const form = document.getElementById('contact-form');
     const statusMsg = document.getElementById('status-msg');
@@ -126,7 +149,6 @@
       statusMsg.style.color = '#666';
       statusMsg.textContent = 'Wird gesendet...';
 
-      // Hier verknüpfen wir im nächsten Schritt den Cloudflare Worker:
       const WORKER_URL = 'https://studiojanz-kontaktformular.katharinajanz.workers.dev';
 
       if (WORKER_URL === 'HIER_KOMMT_DIE_WORKER_URL_REIN') {
