@@ -1,334 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Janz — Kontakt</title>
-  <meta name="description" content="Kontaktseite von Studio Janz." />
-  <style>
-    :root {
-      --bg-page: #f4f4f4;
-      --bg-card: #ffffff;
-      --ink-primary: #111111;
-      --ink-secondary: #4a4a4a;
-      --border-subtle: #d4d4d4;
-      --border-strong: #111111;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: 16px;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg-page);
-      color: var(--ink-primary);
-      font-family: var(--font-sans);
-      line-height: 1.5;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--ink-primary);
-      outline-offset: 3px;
-    }
-
-    /* Header mit Logo */
-    .site-header {
-      width: 100%;
-      padding: clamp(2.5rem, 6vw, 4rem) 1.5rem 1.5rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      padding: 0.25rem;
-    }
-
-    .brand-logo {
-      display: block;
-      width: 240px;
-      max-width: 75vw;
-      height: auto;
-    }
-
-    /* Hauptbereich */
-    .site-main {
-      flex: 1;
-      width: 100%;
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 0.5rem 1.5rem clamp(3rem, 7vw, 5rem);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .contact-card {
-      width: 100%;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      padding: clamp(1.75rem, 5vw, 3rem);
-    }
-
-    .form-heading {
-      margin: 0 0 1.75rem;
-      font-size: 1rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--ink-primary);
-    }
-
-    .field {
-      margin-bottom: 1.4rem;
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 0.45rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--ink-primary);
-    }
-
-    .field input[type="text"],
-    .field input[type="email"],
-    .field textarea {
-      width: 100%;
-      min-height: 44px;
-      padding: 0.65rem 0.8rem;
-      background-color: var(--bg-card);
-      color: var(--ink-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0;
-      font-family: inherit;
-      font-size: 1rem;
-      line-height: 1.45;
-      transition: border-color 150ms ease;
-    }
-
-    .field textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
-
-    .field input:hover,
-    .field textarea:hover {
-      border-color: var(--ink-secondary);
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--border-strong);
-    }
-
-    .consent-field {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.7rem;
-      margin-top: 1.5rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .consent-field input[type="checkbox"] {
-      flex: 0 0 auto;
-      width: 20px;
-      height: 20px;
-      margin-top: 0.15rem;
-      accent-color: var(--ink-primary);
-      cursor: pointer;
-    }
-
-    .consent-field label {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
-
-    .consent-field a {
-      color: var(--ink-primary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .btn-submit {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 170px;
-      min-height: 46px;
-      padding: 0.75rem 1.75rem;
-      background-color: var(--ink-primary);
-      color: var(--bg-card);
-      border: 1px solid var(--ink-primary);
-      border-radius: 0;
-      font-family: inherit;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      transition: background-color 150ms ease;
-    }
-
-    .btn-submit:hover {
-      background-color: #2b2b2b;
-      border-color: #2b2b2b;
-    }
-
-    .status {
-      margin-top: 1.25rem;
-      font-size: 0.875rem;
-      display: none;
-    }
-
-    /* Footer */
-    .site-footer {
-      width: 100%;
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 1.5rem 1.5rem clamp(2.5rem, 6vw, 4rem);
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 2rem;
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
-    }
-
-    .footer-heading {
-      margin: 0 0 0.5rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-
-    .footer-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .site-footer a {
-      color: var(--ink-secondary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .site-footer a:hover,
-    .site-footer a:focus {
-      color: var(--ink-primary);
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Studio Janz — Kunst, Material, Erinnerung und Care.">
+  <meta name="theme-color" content="#fdfdfd">
+  <title>Studio Janz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <header class="site-header">
-    <a href="/" class="brand-link" aria-label="Studio Janz Startseite">
-      <img src="logo.svg" alt="Studio Janz" class="brand-logo" />
-    </a>
+<body class="page-home">
+  <a class="skip-link" href="#main-content" data-de="Zum Inhalt springen" data-en="Skip to content">Zum Inhalt springen</a>
+
+  <header class="site-header site-header--home">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="menu-toggle__label" data-de="Menü" data-en="Menu">Menü</span>
+      <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Hauptnavigation" data-label-de="Hauptnavigation" data-label-en="Main navigation">
+      <a href="projekte.html" data-nav="projects" data-de="Projekte" data-en="Projects">Projekte</a>
+      <a href="arbeiten.html" data-nav="works" data-de="Arbeiten" data-en="Works">Arbeiten</a>
+      <a href="presse.html" data-nav="press" data-de="Presse" data-en="Press">Presse</a>
+      <a href="cv.pdf" target="_blank" rel="noopener noreferrer" data-nav="cv" aria-label="CV — PDF öffnet in neuem Tab" data-aria-de="CV — PDF öffnet in neuem Tab" data-aria-en="CV — opens PDF in a new tab" data-de="CV" data-en="CV">CV</a>
+      <a href="kontakt.html" data-nav="contact" data-de="Kontakt" data-en="Contact">Kontakt</a>
+    </nav>
+    <div class="language-switch" aria-label="Sprache auswählen" data-label-de="Sprache auswählen" data-label-en="Choose language">
+      <a href="?lang=de" data-language="de" lang="de" aria-label="Deutsch">DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="?lang=en" data-language="en" lang="en" aria-label="English">EN</a>
+    </div>
   </header>
 
-  <main class="site-main" id="main-content">
-    <section class="contact-card" aria-labelledby="contact-title">
-      <h1 id="contact-title" class="form-heading">Kontakt</h1>
-
-      <form id="contact-form">
-        <div class="field">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required placeholder="Dein Name" />
-        </div>
-
-        <div class="field">
-          <label for="email">E-Mail</label>
-          <input type="email" id="email" name="email" autocomplete="email" required placeholder="deine@mail.de" />
-        </div>
-
-        <div class="field">
-          <label for="message">Nachricht</label>
-          <textarea id="message" name="message" required placeholder="Deine Nachricht..."></textarea>
-        </div>
-
-        <div class="consent-field">
-          <input type="checkbox" id="privacy" name="privacy" required />
-          <label for="privacy">
-            Ich habe die <a href="/datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Kontaktaufnahme einverstanden.
-          </label>
-        </div>
-
-        <button type="submit" class="btn-submit">Nachricht senden</button>
-        <p class="status" id="status-msg" role="status" aria-live="polite"></p>
-      </form>
+  <main class="home-main" id="main-content">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-wordmark-wrap">
+        <h1 class="visually-hidden" id="home-title">Studio Janz</h1>
+        <img class="home-wordmark" src="logo.svg" alt="Studio Janz">
+      </div>
+      <div class="hero-image image-placeholder" role="img" aria-label="Bildplatzhalter — Titelbild von Studio Janz" data-aria-de="Bildplatzhalter — Titelbild von Studio Janz" data-aria-en="Image placeholder — Studio Janz homepage image">
+        <span class="visually-hidden" data-de="Hier wird später ein Titelbild eingesetzt." data-en="A homepage image will be added here.">Hier wird später ein Titelbild eingesetzt.</span>
+      </div>
+      <p class="home-intro" data-de="Studio Janz ist ein Kunstraum, der Material, Erinnerung und die Politik der Fürsorge untersucht. Die Arbeit bewegt sich zwischen Raum, Textil und gedruckter Materie." data-en="Studio Janz is an art studio investigating material, memory, and the politics of care. Working across space, textiles, and printed matter.">
+        Studio Janz ist ein Kunstraum, der Material, Erinnerung und die Politik der Fürsorge untersucht. Die Arbeit bewegt sich zwischen Raum, Textil und gedruckter Materie.
+      </p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div>
-      <p class="footer-heading">Social</p>
-      <ul class="footer-links">
-        <li>
-          <a href="https://www.instagram.com/studiojanz/" target="_blank" rel="noopener noreferrer">@studiojanz</a>
-        </li>
-      </ul>
-    </div>
-
-    <nav aria-label="Rechtliches">
-      <p class="footer-heading">Rechtliches</p>
-      <ul class="footer-links">
-        <li><a href="/impressum.html">Impressum</a></li>
-        <li><a href="/datenschutz.html">Datenschutz</a></li>
-      </ul>
+  <footer class="site-footer site-footer--home">
+    <nav class="legal-navigation" aria-label="Rechtliche Informationen" data-label-de="Rechtliche Informationen" data-label-en="Legal information">
+      <a href="impressum.html" data-de="Impressum" data-en="Imprint">Impressum</a>
+      <a href="datenschutz.html" data-de="Datenschutz" data-en="Privacy policy">Datenschutz</a>
     </nav>
   </footer>
-
-  <script>
-    const form = document.getElementById('contact-form');
-    const statusMsg = document.getElementById('status-msg');
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      statusMsg.style.display = 'block';
-      statusMsg.style.color = '#4a4a4a';
-      statusMsg.textContent = 'Wird gesendet...';
-
-      const WORKER_URL = 'https://studiojanz-kontaktformular.katharinajanz.workers.dev';
-      const data = Object.fromEntries(new FormData(form).entries());
-
-      try {
-        const res = await fetch(WORKER_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        if (res.ok) {
-          statusMsg.style.color = '#15803d';
-          statusMsg.textContent = 'Vielen Dank! Deine Nachricht wurde gesendet.';
-          form.reset();
-        } else {
-          throw new Error();
-        }
-      } catch {
-        statusMsg.style.color = '#b91c1c';
-        statusMsg.textContent = 'Fehler beim Senden. Bitte versuche es später erneut.';
-      }
-    });
-  </script>
 </body>
 </html>

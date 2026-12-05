@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kontakt — Studio Janz.">
+  <title>Contact — Studio Janz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-de="Zum Inhalt springen" data-en="Skip to content">Zum Inhalt springen</a>
+  <header class="site-header">
+    <a href="index.html" aria-label="Studio Janz — Startseite"><img class="header-wordmark" src="logo.svg" alt="Studio Janz"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="menu-toggle__label" data-de="Menü" data-en="Menu">Menü</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Hauptnavigation" data-label-de="Hauptnavigation" data-label-en="Main navigation">
+      <a href="projekte.html" data-nav="projects" data-de="Projekte" data-en="Projects">Projekte</a>
+      <a href="arbeiten.html" data-nav="works" data-de="Arbeiten" data-en="Works">Arbeiten</a>
+      <a href="presse.html" data-nav="press" data-de="Presse" data-en="Press">Presse</a>
+      <a href="cv.pdf" target="_blank" rel="noopener noreferrer" data-nav="cv" aria-label="CV — PDF öffnet in neuem Tab" data-aria-de="CV — PDF öffnet in neuem Tab" data-aria-en="CV — opens PDF in a new tab">CV</a>
+      <a href="kontakt.html" data-nav="contact" data-de="Kontakt" data-en="Contact">Kontakt</a>
+    </nav>
+    <div class="language-switch" aria-label="Sprache auswählen" data-label-de="Sprache auswählen" data-label-en="Choose language">
+      <a href="?lang=de" data-language="de" lang="de" aria-label="Deutsch">DE</a><span aria-hidden="true">/</span><a href="?lang=en" data-language="en" lang="en" aria-label="English">EN</a>
+    </div>
+  </header>
+
+  <main class="page-main" id="main-content">
+    <section class="page-columns contact-layout" aria-labelledby="contact-title">
+      <div><img class="page-side-wordmark" src="logo.svg" alt="Studio Janz"></div>
+      <div class="page-content">
+        <form class="contact-form" id="contact-form">
+          <div>
+            <h1 id="contact-title" data-de="Kontakt" data-en="Contact">Kontakt</h1>
+            <p class="contact-intro" data-de="Lass uns in Kontakt kommen :)" data-en="Let’s get in touch :)">Lass uns in Kontakt kommen :)</p>
+          </div>
+          <div class="form-fields">
+            <div class="form-field">
+              <label for="name" data-de="Name" data-en="Name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Dein Name" data-placeholder-de="Dein Name" data-placeholder-en="Your name">
+            </div>
+            <div class="form-field">
+              <label for="email" data-de="E-Mail-Adresse" data-en="Email address">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="deine@mail.de" data-placeholder-de="deine@mail.de" data-placeholder-en="your@email.com">
+            </div>
+            <div class="form-field">
+              <label for="message" data-de="Nachricht" data-en="Message">Nachricht</label>
+              <textarea id="message" name="message" required placeholder="Deine Nachricht …" data-placeholder-de="Deine Nachricht …" data-placeholder-en="Your message …"></textarea>
+            </div>
+          </div>
+          <div class="consent-field">
+            <input id="privacy" name="privacy" type="checkbox" required>
+            <label for="privacy">
+              <span data-de="Ich habe die " data-en="I have read the ">Ich habe die </span><a href="datenschutz.html" data-de="Datenschutzerklärung" data-en="privacy policy">Datenschutzerklärung</a><span data-de=" gelesen und bin mit der Verarbeitung meiner Angaben zur Kontaktaufnahme einverstanden." data-en=" and consent to the processing of my information for the purpose of contacting me."> gelesen und bin mit der Verarbeitung meiner Angaben zur Kontaktaufnahme einverstanden.</span>
+            </label>
+          </div>
+          <button class="submit-button" type="submit" data-de="Nachricht senden" data-en="Send message">Nachricht senden</button>
+          <p class="form-status" id="status-msg" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="legal-navigation" aria-label="Rechtliche Informationen" data-label-de="Rechtliche Informationen" data-label-en="Legal information">
+      <a href="impressum.html" data-de="Impressum" data-en="Imprint">Impressum</a><a href="datenschutz.html" data-de="Datenschutz" data-en="Privacy policy">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>
