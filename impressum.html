@@ -1,74 +1,12 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Impressum – Studio Janz</title>
-  <style>
-    :root {
-      --bg: #fafafa;
-      --text: #18181b;
-      --muted: #52525b;
-      --border: #e4e4e7;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 3rem 1.5rem;
-    }
-    main {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    a {
-      color: var(--text);
-      text-underline-offset: 3px;
-    }
-    .back-link {
-      display: inline-block;
-      margin-bottom: 2rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .back-link:hover {
-      color: var(--text);
-    }
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      margin: 0 0 1.5rem;
-      letter-spacing: -0.02em;
-    }
-    h2 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin: 2rem 0 0.5rem;
-    }
-    p {
-      margin: 0 0 1rem;
-      color: var(--text);
-    }
-    footer {
-      margin-top: 4rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.875rem;
-      color: var(--muted);
-      display: flex;
-      gap: 1.25rem;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <a href="/" class="back-link">← Zurück zur Startseite</a>
-
-    <h1>Impressum</h1>
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum · Studio Janz</title><link rel="stylesheet" href="styles.css"><script defer src="script.js"></script></head>
+<body class="legal"><a class="skip" href="#main">Zum Inhalt</a>
+<header><a class="brand" href="index.html" aria-label="Studio Janz – Startseite"><img src="logo.svg" alt="Studio Janz"></a>
+<nav id="menu" aria-label="Hauptmenü"><a href="projekte.html">projekte</a><a href="arbeiten.html">arbeiten</a><a href="presse.html">presse</a><button type="button" class="missing" aria-label="cv  – PDF folgt" data-note="PDF folgt">cv</button><a href="kontakt.html">kontakt</a></nav>
+<nav class="languages" aria-label="Sprache"><a lang="de" aria-label="DE – Deutsch" href="impressum.html" aria-current="true">DE</a><a lang="en" aria-label="EN – English" href="impressum-en.html">EN</a></nav>
+<button id="toggle" aria-expanded="false" aria-controls="menu">Menü <i></i></button></header>
+<main id="main" tabindex="-1"><h1 class="sr">Impressum</h1><h2>Imprint | Impressum</h2>
 
     <h2>Angaben gemäß § 5 DDG</h2>
     <p>
@@ -82,7 +20,7 @@
     <h2>Kontakt</h2>
     <p>
       E-Mail: <a href="mailto:hello@studiojanz.com">hello@studiojanz.com</a><br />
-      Kontaktformular: <a href="/#contact-form">https://studiojanz.com</a>
+      Kontaktformular: <a href="kontakt.html">studiojanz.com/kontakt.html</a>
     </p>
 
     <h2>Umsatzsteuer</h2>
@@ -103,10 +41,8 @@
       Verbraucherschlichtungsstelle teilzunehmen.
     </p>
 
-    <footer>
-      <a href="/impressum.html">Impressum</a>
-      <a href="/datenschutz.html">Datenschutz</a>
-    </footer>
-  </main>
-</body>
-</html>
+    </main>
+<footer><a href="impressum.html"><span lang="en">Imprint</span> | <span lang="de">Impressum</span></a><a href="datenschutz.html"><span lang="en">Privacy Policy</span> | <span lang="de">Datenschutz</span></a></footer>
+<div id="note" role="status"></div>
+<dialog aria-label="Bildansicht"><button id="close" class="round" aria-label="Schließen"></button><button class="round prev" aria-label="Vorheriges Bild"><img src="pfeil.svg" alt=""></button><img id="full" alt=""><button class="round next" aria-label="Nächstes Bild"><img src="pfeil.svg" alt=""></button><div id="count" aria-live="polite"></div></dialog>
+</body></html>

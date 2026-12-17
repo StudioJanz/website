@@ -1,153 +1,124 @@
 (() => {
-  'use strict';
-
-  const query = new URLSearchParams(window.location.search);
-  const requestedLanguage = query.get('lang');
-  const browserLanguage = (navigator.language || 'de').toLowerCase();
-  const language = requestedLanguage === 'en' || requestedLanguage === 'de'
-    ? requestedLanguage
-    : (browserLanguage.startsWith('en') ? 'en' : 'de');
-
-  document.documentElement.lang = language;
-  document.querySelectorAll('[data-de][data-en]').forEach((element) => {
-    element.textContent = element.dataset[language];
-  });
-  document.querySelectorAll('[data-aria-de][data-aria-en]').forEach((element) => {
-    element.setAttribute('aria-label', element.dataset[language === 'de' ? 'ariaDe' : 'ariaEn']);
-  });
-  document.querySelectorAll('[data-label-de][data-label-en]').forEach((element) => {
-    element.setAttribute('aria-label', element.dataset[language === 'de' ? 'labelDe' : 'labelEn']);
-  });
-  document.querySelectorAll('[data-placeholder-de][data-placeholder-en]').forEach((element) => {
-    element.placeholder = element.dataset[language === 'de' ? 'placeholderDe' : 'placeholderEn'];
-  });
-  document.querySelectorAll('[data-language]').forEach((link) => {
-    if (link.dataset.language === language) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  });
-
-  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('[data-nav]').forEach((link) => {
-    const pageByNav = {
-      projects: 'projekte.html',
-      works: 'arbeiten.html',
-      press: 'presse.html',
-      cv: 'cv.pdf',
-      contact: 'kontakt.html'
-    };
-    const target = pageByNav[link.dataset.nav];
-    if (target) link.href = `${target}?lang=${language}`;
-    const isCurrent = (link.dataset.nav === 'projects' && currentFile === 'projekte.html')
-      || (link.dataset.nav === 'works' && currentFile === 'arbeiten.html')
-      || (link.dataset.nav === 'press' && currentFile === 'presse.html')
-      || (link.dataset.nav === 'contact' && currentFile === 'kontakt.html');
-    if (isCurrent) link.setAttribute('aria-current', 'page');
-  });
-
-  const languageLinks = document.querySelectorAll('[data-language]');
-  languageLinks.forEach((link) => {
-    link.href = `${currentFile === 'index.html' ? '' : currentFile}?lang=${link.dataset.language}`;
-  });
-
-  const toggle = document.querySelector('.menu-toggle');
-  const navigation = document.querySelector('.primary-navigation');
-  if (toggle && navigation) {
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!isOpen));
-      navigation.classList.toggle('is-open', !isOpen);
-    });
-    navigation.addEventListener('click', (event) => {
-      if (event.target.closest('a')) {
-        toggle.setAttribute('aria-expanded', 'false');
-        navigation.classList.remove('is-open');
-      }
-    });
+  const $ = s => document.querySelector(s);
+  const en = document.documentElement.lang === 'en';
+  const t = (de, english) => en ? english : de;
+  const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  const menu = $('#menu'), toggle = $('#toggle');
+  function openMenu(on) {
+    menu.classList.toggle('open', on);
+    toggle.setAttribute('aria-expanded', String(on));
   }
+  toggle.onclick = () => { openMenu(!menu.classList.contains("open")); if (menu.classList.contains("open")) menu.firstElementChild.focus(); };
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open') && !$('dialog').open) {
+      openMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('header')) openMenu(false);
+  });
+  let timer;
+  document.querySelectorAll('.missing').forEach(button => button.onclick = () => {
+    clearTimeout(timer);
+    $('#note').textContent = button.dataset.note;
+    timer = setTimeout(() => $('#note').textContent = '', 3200);
+  });
 
-  const lightbox = document.querySelector('#image-lightbox');
-  if (lightbox && typeof lightbox.showModal === 'function') {
-    const triggers = Array.from(document.querySelectorAll('[data-lightbox-item]'));
-    const image = lightbox.querySelector('.lightbox__image');
-    const caption = lightbox.querySelector('.lightbox__caption');
-    let activeIndex = 0;
-    const showItem = (index) => {
-      activeIndex = (index + triggers.length) % triggers.length;
-      const trigger = triggers[activeIndex];
-      image.classList.toggle('lightbox__image--portrait', trigger.dataset.orientation === 'portrait');
-      caption.textContent = language === 'de' ? trigger.dataset.titleDe : trigger.dataset.titleEn;
-      lightbox.querySelector('.lightbox__control--previous').disabled = triggers.length < 2;
-      lightbox.querySelector('.lightbox__control--next').disabled = triggers.length < 2;
+  document.querySelectorAll('.carousel').forEach(carousel => {
+    const track = carousel.querySelector('.track');
+    const prev = carousel.querySelector('.prev'), next = carousel.querySelector('.next');
+    const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const update = () => {
+      const first = track.scrollLeft < 2;
+      const last = track.scrollWidth - track.scrollLeft - track.clientWidth < 2;
+      if (first && prev === document.activeElement) next.focus({preventScroll:true});
+      if (last && next === document.activeElement) prev.focus({preventScroll:true});
+      prev.hidden = first;
+      next.hidden = last;
     };
-    triggers.forEach((trigger, index) => {
-      trigger.addEventListener('click', () => {
-        showItem(index);
-        lightbox.showModal();
-        lightbox.querySelector('.lightbox__close').focus();
+    prev.onclick = () => track.scrollBy({left:-step(),behavior:motion()});
+    next.onclick = () => track.scrollBy({left:step(),behavior:motion()});
+    track.onscroll = update;
+    new ResizeObserver(update).observe(track);
+    track.onkeydown = e => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      const item = e.key === 'Home' ? track.firstElementChild : e.key === 'End' ? track.lastElementChild :
+        e.key === 'ArrowRight' ? e.target.nextElementSibling : e.target.previousElementSibling;
+      if (item) {
+        item.focus({preventScroll:true});
+        track.scrollTo({left:item.offsetLeft,behavior:motion()});
+      }
+    };
+    update();
+  });
+
+  const dialog = $('dialog'), full = $('#full'), count = $('#count');
+  let group, index, origin, start;
+  function show(n) {
+    index = (n + group.length) % group.length;
+    const button = group[index];
+    const image = button.parentElement.classList.contains('cover') ? button.parentElement.querySelector('img') : button.querySelector('img');
+    full.src = image.src;
+    full.alt = image.alt;
+    count.textContent = group.length > 1 ? (index+1)+' / '+group.length+' · '+image.alt : '';
+    dialog.querySelectorAll('.prev,.next').forEach(b => b.hidden = group.length === 1);
+    if (motion() === 'smooth') full.animate([{opacity:.55,transform:'scale(.995)'},{opacity:1,transform:'scale(1)'}],{duration:260});
+  }
+  document.querySelectorAll('.zoom').forEach(button => button.onclick = () => {
+    origin = button;
+    group = [...(button.closest('.track') || $('main')).querySelectorAll('.zoom')];
+    show(group.indexOf(button));
+    dialog.showModal();
+    $('#close').focus();
+  });
+  $('#close').onclick = () => dialog.close();
+  dialog.onclose = () => origin.focus({preventScroll:true});
+  dialog.querySelector('.next').onclick = () => show(index+1);
+  dialog.querySelector('.prev').onclick = () => show(index-1);
+  dialog.onkeydown = e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      show(index + (e.key === 'ArrowRight' ? 1 : -1));
+    }
+  };
+  full.ontouchstart = e => start = e.touches.length === 1 ? e.touches[0] : null;
+  full.ontouchend = e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - start.clientY)) show(index + (dx < 0 ? 1 : -1));
+    start = null;
+  };
+
+  const form = $('#contact-form');
+  if (!form) return;
+  const submit = form.querySelector('button'), status = $('#status');
+  submit.disabled = false;
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (submit.disabled) return;
+    const data = Object.fromEntries(new FormData(form));
+    if (!data.name.trim() || !data.message.trim()) {
+      status.textContent = t('Bitte alle Felder ausfüllen.','Please fill in all fields.');
+      form.elements[!data.name.trim() ? 'name' : 'message'].focus();
+      return;
+    }
+    if (!['https://studiojanz.com','https://www.studiojanz.com'].includes(location.origin)) {
+      status.textContent = t('Vorschau – es wurde keine Nachricht gesendet.','Preview – no message was sent.');
+      return;
+    }
+    submit.disabled = true;
+    status.textContent = t('Wird gesendet …','Sending …');
+    try {
+      const res = await fetch('https://studiojanz-kontaktformular.katharinajanz.workers.dev',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
       });
-    });
-    lightbox.querySelector('.lightbox__control--previous').addEventListener('click', () => showItem(activeIndex - 1));
-    lightbox.querySelector('.lightbox__control--next').addEventListener('click', () => showItem(activeIndex + 1));
-    lightbox.querySelector('.lightbox__close').addEventListener('click', () => lightbox.close());
-    lightbox.addEventListener('click', (event) => {
-      if (event.target === lightbox) lightbox.close();
-    });
-    lightbox.addEventListener('close', () => {
-      if (triggers[activeIndex]) triggers[activeIndex].focus();
-    });
-    lightbox.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') { event.preventDefault(); showItem(activeIndex - 1); }
-      if (event.key === 'ArrowRight') { event.preventDefault(); showItem(activeIndex + 1); }
-    });
-    let touchStartX = null;
-    image.addEventListener('touchstart', (event) => {
-      if (event.changedTouches && event.changedTouches.length === 1) {
-        touchStartX = event.changedTouches[0].clientX;
-      }
-    }, { passive: true });
-    image.addEventListener('touchend', (event) => {
-      if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
-      const deltaX = event.changedTouches[0].clientX - touchStartX;
-      touchStartX = null;
-      if (Math.abs(deltaX) > 45) showItem(activeIndex + (deltaX < 0 ? 1 : -1));
-    }, { passive: true });
-  }
-
-  const contactForm = document.querySelector('#contact-form');
-  if (contactForm) {
-    const status = document.querySelector('#status-msg');
-    const submitButton = contactForm.querySelector('button[type="submit"]');
-    const workerUrl = 'https://studiojanz-kontaktformular.katharinajanz.workers.dev';
-
-    contactForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!contactForm.reportValidity()) return;
-      status.hidden = false;
-      status.className = 'form-status';
-      status.textContent = language === 'de' ? 'Nachricht wird gesendet …' : 'Sending your message …';
-      submitButton.disabled = true;
-
-      const payload = Object.fromEntries(new FormData(contactForm).entries());
-      try {
-        const response = await fetch(workerUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!response.ok) throw new Error('Request failed');
-        status.classList.add('form-status--success');
-        status.textContent = language === 'de'
-          ? 'Vielen Dank! Deine Nachricht wurde gesendet.'
-          : 'Thank you! Your message has been sent.';
-        contactForm.reset();
-      } catch (error) {
-        status.classList.add('form-status--error');
-        status.textContent = language === 'de'
-          ? 'Das Senden ist fehlgeschlagen. Bitte versuche es später erneut.'
-          : 'Your message could not be sent. Please try again later.';
-      } finally {
-        submitButton.disabled = false;
-      }
-    });
-  }
+      if (!res.ok) throw Error();
+      status.textContent = t('Vielen Dank! Deine Nachricht wurde gesendet.','Thank you! Your message has been sent.');
+      form.reset();
+    } catch {
+      status.textContent = t('Versand fehlgeschlagen. Bitte versuche es später erneut oder schreibe an hello@studiojanz.com.','Delivery failed. Please try again later or email hello@studiojanz.com.');
+    } finally { submit.disabled = false; }
+  };
 })();
